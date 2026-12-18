@@ -15,8 +15,8 @@ public:
     }
 
     void update(BasicTarget& target, const Eigen::VectorXd& z_meas) override {
-        const Eigen::VectorXd x = target.getState();
-        const Eigen::MatrixXd P = target.getCovariance();
+        const Eigen::VectorXd& x = target.getState();
+        const Eigen::MatrixXd& P = target.getCovariance();
 
         const Eigen::MatrixXd H = target.H_jacobian(x);
         const Eigen::VectorXd z_pred = target.h_predict(x);

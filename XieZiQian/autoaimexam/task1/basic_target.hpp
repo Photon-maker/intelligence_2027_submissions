@@ -37,7 +37,7 @@ public:
     virtual Eigen::VectorXd h_predict(const Eigen::VectorXd& _x) const = 0;//量测预测h(x)
     virtual Eigen::MatrixXd H_jacobian(const Eigen::VectorXd& _x) const = 0;//量测雅可比H(x)
 
-    virtual Eigen::VectorXd z_substract(Eigen::VectorXd _z_meas, Eigen::VectorXd _z_pred) const {
+    virtual Eigen::VectorXd z_substract(const Eigen::VectorXd& _z_meas,const Eigen::VectorXd& _z_pred) const {
         return _z_meas - _z_pred;
     }
 

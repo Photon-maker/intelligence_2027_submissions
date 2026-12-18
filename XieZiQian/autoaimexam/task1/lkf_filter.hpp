@@ -14,8 +14,8 @@ public:
     }
 
     void update(BasicTarget& target, const Eigen::VectorXd& z_meas) override {
-        const Eigen::VectorXd x = target.getState();
-        const Eigen::MatrixXd P = target.getCovariance();
+        const Eigen::VectorXd& x = target.getState();
+        const Eigen::MatrixXd& P = target.getCovariance();
 
         const Eigen::MatrixXd H = target.H_jacobian(x);//线性系统下H为常量矩阵
         const Eigen::VectorXd y = target.z_substract(z_meas, H * x);//y = z - Hx'
