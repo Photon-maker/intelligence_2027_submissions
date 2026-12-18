@@ -7,6 +7,7 @@
 #include <std_srvs/srv/trigger.hpp>
 
 #include "rm_serial_driver/packet.hpp"
+#include "rm_serial_driver/handler_base.hpp"
 
 namespace rm_serial_driver
 {
