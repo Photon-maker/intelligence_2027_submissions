@@ -1,3 +1,10 @@
+/*
+想法：
+由于频率不固定，需要写一个接收线程和一个处理线程
+接收线程：写一个一直接收字节流的，接收满一帧处理后（结构体：命令码+数据段）放到queue里面
+处理线程：再写一个处理器，从queue里面拿出数据，交给cmdhandler处理
+*/
+
 /**
 本包实现了当新增命令码与数据时，只需加代码而不需改代码
 */
@@ -16,10 +23,7 @@ namespace RefereeSystem {
 using CommandID = uint16_t;           // 命令码类型（2字节）
 using Payload = std::vector<uint8_t>; // 数据段类型（不定长字节流）
 
-/**
- * @brief 命令处理接口（抽象基类）
- * 所有的具体处理逻辑都必须继承此类并重写 handle 函数。
- */
+//处理器
 class ICommandHandler { 
 public:
     virtual ~ICommandHandler() = default;
